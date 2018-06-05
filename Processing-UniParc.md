@@ -1,3 +1,4 @@
+Fetching - 
 ```
 (hpc1 RelationEngine) wget 'ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/uniparc/uniparc_all.xml.gz'
 --2018-06-05 15:40:51--  ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/uniparc/uniparc_all.xml.gz
