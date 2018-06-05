@@ -4,6 +4,6 @@ List of DBs for evaluation
 
 * [JanusGraph](http://janusgraph.org/)
 * [OrientDB](https://orientdb.com/)
-* OrangoDB
+* [ArangoDB](https://www.arangodb.com/)
 
 
