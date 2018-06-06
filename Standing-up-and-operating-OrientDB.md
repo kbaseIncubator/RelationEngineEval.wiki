@@ -1,1 +1,1 @@
-... startup instructions here
+... startup instructions [here](https://orientdb.com/docs/last/)
