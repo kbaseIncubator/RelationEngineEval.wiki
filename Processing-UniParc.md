@@ -14,8 +14,10 @@ Fetching UniParc
 
     100%[==========================================================================================================================>] 104,633,836,724 45.7MB/s   in 37m 25s
 
-uncompress:
+~100 Gb compressed.  Uncompress:
  
     gunzip uniparc_all.xml.gz
 
     721507845646 Jun  5 16:18 uniparc_all.xml
+
+~700 Gb uncompressed
