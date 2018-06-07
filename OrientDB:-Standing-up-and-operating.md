@@ -42,4 +42,51 @@ generates the command list
 
     orientdb> exit
 
-exits the docker image cleanly
+exits the docker image cleanly.
+
+However was **NOT** able to connect to the running server.
+
+***
+
+Resumed trying, this time following, more-or-less, the instructions from [the Broad Institute page](https://github.com/broadinstitute/docker-orientdb), and the first thing they do is to copy out
+the needed file structure from the image
+
+    docker cp orientdb:/orientdb/config .
+    docker cp orientdb:/orientdb/databases .
+    docker cp orientdb:/orientdb/backup .
+
+which will be mounted when the server container runs.  This is how we want to run OrientDB anyway, because we want the database to be permanent when the docker server container stops.
+
+Lots of things *didn't* work, eventually had to remove the -e ORIENTDB_ROOT_PASSWORD=root override on the server command line and instead edit the host config/orientdb-server-config.xml file and replace the root password with the new password, *i.e.*
+
+    <user resources="*" password="root" name="root"/>
+
+then started the server with the external mount points:
+
+    setenv ODB /Users/mccorkle/Biosciences/KBase/RelationEngine/OrientDB/orientdb
+
+    docker run -d --name orientdb -p2424:2424 -p2480:2480 \
+        -v $ODB/config:/orientdb/config \
+        -v $ODB/databases:/orientdb/databases \
+        -v $ODB/backup:/orientdb/backup \
+        orientdb:latest
+
+Once that was running
+
+    docker exec -it orientdb /orientdb/bin/console.sh
+
+    OrientDB console v.3.0.1 - Veloce (build d31da1499f29f04af751d0a8ad108152b2593c8b, branch develop) 
+    https://www.orientdb.com
+    Type 'help' to display all the supported commands.
+    orientdb> sh: tput: not found
+    orientdb> help
+    orientdb> connect remote:localhost root root
+    OK
+    orientdb {server=remote:localhost}> list connections
+    +----+----+----------------+------+-------------------+--------+----+-----------+--------+
+    |#   |ID  |REMOTE_ADDRESS  |PROTOC|LAST_OPERATION_ON  |DATABASE|USER|COMMAND    |TOT_REQS|
+    +----+----+----------------+------+-------------------+--------+----+-----------+--------+
+    |0   |1   |/127.0.0.1:43424|binary|2018-06-07 20:51:53|-       |-   |Server Info|2       |
+    +----+----+----------------+------+-------------------+--------+----+-----------+--------+
+
+***
