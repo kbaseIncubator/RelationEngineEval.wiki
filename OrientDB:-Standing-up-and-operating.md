@@ -89,4 +89,23 @@ Once that was running
     |0   |1   |/127.0.0.1:43424|binary|2018-06-07 20:51:53|-       |-   |Server Info|2       |
     +----+----+----------------+------+-------------------+--------+----+-----------+--------+
 
+so far so good, but now
+
+    docker run --rm -it \
+        -v $ODB/config:/orientdb/config \
+        -v $ODB/databases:/orientdb/databases \
+        -v $ODB/backup:/orientdb/backup 
+        orientdb:latest /orientdb/bin/console.sh
+
+    orientdb> connect remote:localhost root root
+    OK
+    orientdb {server=remote:localhost}> list connections
+
+    Error: com.orientechnologies.orient.core.exception.OStorageException: Cannot connect to the remote server/database 'remote:localhost/null'
+
+    Error: com.orientechnologies.common.io.OIOException: Error on connecting to 127.0.0.1:2424/null
+
+    Error: java.net.ConnectException: Connection refused (Connection refused)
+
+fails - for some reason a database name is screwing up somewhere
 ***
