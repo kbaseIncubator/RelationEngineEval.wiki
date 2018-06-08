@@ -38,6 +38,21 @@ create database
 
     orientdb {db=learning}> 
 
+reconnecting to the existing database
+
+    orientdb {db=learning}> exit
+
+    (orientdb) docker exec -it orientdb /orientdb/bin/console.sh
+
+    OrientDB console v.3.0.1 - Veloce (build d31da1499f29f04af751d0a8ad108152b2593c8b, branch develop) 
+    https://www.orientdb.com
+    Type 'help' to display all the supported commands.
+    orientdb> sh: tput: not found
+    orientdb> connect remote:localhost/orient/database/learning root root
+
+    Connecting to database [remote:localhost/orient/database/learning] with user 'root'...OK
+    orientdb {db=learning}> 
+
 ### Nodes (Vertices)
 
 OrientDB comes with a class V that can be extended
