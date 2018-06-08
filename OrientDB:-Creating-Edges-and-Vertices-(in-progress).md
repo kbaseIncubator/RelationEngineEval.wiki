@@ -53,7 +53,9 @@ reconnecting to the existing database
     Connecting to database [remote:localhost/orient/database/learning] with user 'root'...OK
     orientdb {db=learning}> 
 
+## [Graphical database](https://orientdb.com/docs/last/Tutorial-Working-with-graphs.html)
+
 ### Nodes (Vertices)
 
-OrientDB comes with a class V that can be extended
+OrientDB comes with a vertex class, V, that can be extended.    It basically has the minimal information for a node- a name and connecting edges.   
 
