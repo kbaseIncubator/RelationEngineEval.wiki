@@ -118,7 +118,7 @@ Edges can be created by giving *@RID*s of the two vertices, or by putting subsel
     +----+-----+----------+-----+-----+
     Created '1' edges in 0.012000 sec(s).
 
-Here's where I run into a problem.   According to (the documentation)[https://orientdb.com/docs/last/Tutorial-Working-with-graphs.html] this is supposed to work, but it hangs for me and I get a timeout
+Here's where I run into a problem.   According to [the documentation](https://orientdb.com/docs/last/Tutorial-Working-with-graphs.html) this is supposed to work, but it hangs for me and I get a timeout
 
     orientdb {db=learning}> SELECT IN() FROM genome WHERE name='ecoli'
 
@@ -158,3 +158,4 @@ Looks like maybe the IN() function has problems.  But the EXPAND() function work
 
     1 item(s) found. Query executed in 0.01 sec(s).
 
+[text](url)
