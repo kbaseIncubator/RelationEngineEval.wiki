@@ -134,3 +134,27 @@ however, the edge connection was made and shows up in genome
 
     1 item(s) found. Query executed in 0.024 sec(s).
 
+and the incoming link can be selected 
+
+    orientdb {db=learning}> SELECT in_resides_in FROM genome WHERE name='ecoli'
+
+    +----+-------------+
+    |#   |in_resides_in|
+    +----+-------------+
+    |0   |[#16:0]      |
+    +----+-------------+
+
+    1 item(s) found. Query executed in 0.006 sec(s).
+
+Looks like maybe the IN() function has problems.  But the EXPAND() function works:
+
+    orientdb {db=learning}> SELECT EXPAND( in_resides_in ) FROM genome WHERE name='ecoli'
+
+    +----+-----+----------+-----+-----+
+    |#   |@RID |@CLASS    |out  |in   |
+    +----+-----+----------+-----+-----+
+    |0   |#16:0|resides_in|#14:0|#15:0|
+    +----+-----+----------+-----+-----+
+
+    1 item(s) found. Query executed in 0.01 sec(s).
+
