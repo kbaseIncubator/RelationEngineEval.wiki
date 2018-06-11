@@ -59,3 +59,44 @@ reconnecting to the existing database
 
 OrientDB comes with a vertex class, V, that can be extended.    It basically has the minimal information for a node- a name and connecting edges.   
 
+    orientdb {db=learning}> CREATE CLASS GENE EXTENDS V
+
+    Class created successfully.
+
+creating a node - apparently additional data fields are fluid, like perl hashs
+
+    orientdb {db=learning}> CREATE VERTEX gene SET name='Fltz', function='does something'
+
+    Created vertex '[gene#14:0{name:Fltz,function:does something} v1]' in 0.022000 sec(s).
+
+create another
+
+    orientdb {db=learning}> CREATE VERTEX gene SET name='Yxrb', reference='who knows'
+
+    Created vertex '[gene#14:1{name:Yxrb,reference:who knows} v1]' in 0.006000 sec(s).
+
+lets look at what we have so far
+
+    orientdb {db=learning}> SELECT FROM gene
+
+    +----+-----+------+----+--------------+---------+
+    |#   |@RID |@CLASS|name|function      |reference|
+    +----+-----+------+----+--------------+---------+
+    |0   |#14:0|gene  |Fltz|does something|         |
+    |1   |#14:1|gene  |Yxrb|              |who knows|
+    +----+-----+------+----+--------------+---------+
+
+    2 item(s) found. Query executed in 0.004 sec(s).
+
+create a genome class of nodes while we're at it
+
+    orientdb {db=learning}> CREATE CLASS genome EXTENDS V
+
+    Class created successfully.
+
+    orientdb {db=learning}> CREATE VERTEX genome SET name='ecoli', type='bug'
+
+    Created vertex '[genome#15:0{name:ecoli,type:bug} v1]' in 0.022000 sec(s).
+
+### Edges
+
