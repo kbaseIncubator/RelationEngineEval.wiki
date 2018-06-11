@@ -88,7 +88,8 @@ lets look at what we have so far
 
     2 item(s) found. Query executed in 0.004 sec(s).
 
-create a genome class of nodes while we're at it
+Each vertex gets a unique id (@RID).
+lets create a genome class of nodes while we're at it
 
     orientdb {db=learning}> CREATE CLASS genome EXTENDS V
 
@@ -99,4 +100,37 @@ create a genome class of nodes while we're at it
     Created vertex '[genome#15:0{name:ecoli,type:bug} v1]' in 0.022000 sec(s).
 
 ### Edges
+
+Like vertices, the edge class is a minimal structure that contains references to the two vertices the edge links, and can be extended
+
+    orientdb {db=learning}>  CREATE CLASS resides_in EXTENDS E
+
+    Class created successfully.
+
+Edges can be created by giving *@RID*s of the two vertices, or by putting subselects into the CREATE command
+
+    orientdb {db=learning}> CREATE EDGE resides_in FROM (SELECT FROM gene WHERE name='Fltz' ) TO (SELECT FROM genome WHERE name = 'ecoli' )
+
+    +----+-----+----------+-----+-----+
+    |#   |@RID |@CLASS    |out  |in   |
+    +----+-----+----------+-----+-----+
+    |0   |#16:0|resides_in|#14:0|#15:0|
+    +----+-----+----------+-----+-----+
+    Created '1' edges in 0.012000 sec(s).
+
+Here's where I run into a problem.   According to (the documentation)[https://orientdb.com/docs/last/Tutorial-Working-with-graphs.html] this is supposed to work, but it hangs for me and I get a timeout
+
+    orientdb {db=learning}> SELECT IN() FROM genome WHERE name='ecoli'
+
+however, the edge connection was made and shows up in genome
+
+    orientdb {db=learning}> SELECT FROM genome 
+
+    +----+-----+------+-----+----+-------------+
+    |#   |@RID |@CLASS|name |type|in_resides_in|
+    +----+-----+------+-----+----+-------------+
+    |0   |#15:0|genome|ecoli|bug |[#16:0]      |
+    +----+-----+------+-----+----+-------------+
+
+    1 item(s) found. Query executed in 0.024 sec(s).
 
