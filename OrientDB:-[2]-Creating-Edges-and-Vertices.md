@@ -158,4 +158,3 @@ Looks like maybe the IN() function has problems.  But the EXPAND() function work
 
     1 item(s) found. Query executed in 0.01 sec(s).
 
-[text](url)
