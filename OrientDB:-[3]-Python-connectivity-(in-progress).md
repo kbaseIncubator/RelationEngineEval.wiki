@@ -57,3 +57,26 @@ pyorient.exceptions.PyOrientWrongProtocolVersionException: Protocol version 37 i
 ```
 
 A similar but older discussion [here ](https://github.com/mogui/pyorient/issues/61) seems to indicate that this means the python client version is not up-to-date with the orientdb server (v 3)
+
+### Trying the version in the repo
+
+https://github.com/orientechnologies/pyorient
+
+```
+git clone https://github.com/orientechnologies/pyorient
+```
+
+remove the pip version
+
+```
+pip uninstall pyorient
+```
+
+as per instructions [here](https://orientdb.com/docs/2.2.x/PyOrient.html)
+
+```
+cd pyclient
+python setup.py install --user
+```
+
+test script failed again, same error.
