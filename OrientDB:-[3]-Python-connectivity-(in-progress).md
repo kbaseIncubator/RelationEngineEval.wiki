@@ -8,4 +8,52 @@ From https://orientdb.com/docs/last/PyOrient.html
 
 ### Testing Python Client
 
+(moved testing to graph1)
 
+install PyOrient
+
+```
+pip install --user pyorient
+```
+
+test script
+
+```python
+#!/usr/bin/env python                                                                                                                                                                         
+
+import pyorient
+from pprint import pprint, pformat
+
+print "hai"
+client = pyorient.OrientDB( "localhost", 2424 )
+pprint(	client )
+session_id = client.connect( "root", "D1sOri3nted" )
+pprint(	session_id )
+print "bai"
+```
+
+failed
+
+```
+./test1.py
+hai
+<pyorient.orient.OrientDB object at 0x7ff73fb64350>
+Traceback (most recent call last):
+  File "./test1.py", line 13, in <module>
+    session_id = client.connect( "root", "D1sOri3nted" )
+  File "/homes/newyork/mccorkle/.local/lib/python2.7/site-packages/pyorient/orient.py", line 325, in connect
+    return self.get_message("ConnectMessage") \
+  File "/homes/newyork/mccorkle/.local/lib/python2.7/site-packages/pyorient/orient.py", line 540, in get_message
+    message_instance = _Message(self._connection)\
+  File "/homes/newyork/mccorkle/.local/lib/python2.7/site-packages/pyorient/messages/connection.py", line 17, in __init__
+    super( ConnectMessage, self ).__init__(_orient_socket)
+  File "/homes/newyork/mccorkle/.local/lib/python2.7/site-packages/pyorient/messages/base.py", line 24, in __init__
+    sock.get_connection()
+  File "/homes/newyork/mccorkle/.local/lib/python2.7/site-packages/pyorient/orient.py", line 78, in get_connection
+    self.connect()
+  File "/homes/newyork/mccorkle/.local/lib/python2.7/site-packages/pyorient/orient.py", line 103, in connect
+    " is not supported yet by this client.", [])
+pyorient.exceptions.PyOrientWrongProtocolVersionException: Protocol version 37 is not supported yet by this client.
+```
+
+A similar but older discussion [here ](https://github.com/mogui/pyorient/issues/61) seems to indicate that this means the python client version is not up-to-date with the orientdb server (v 3)
