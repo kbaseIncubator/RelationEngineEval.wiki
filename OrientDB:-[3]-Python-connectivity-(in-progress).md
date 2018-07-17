@@ -27,7 +27,7 @@ from pprint import pprint, pformat
 print "hai"
 client = pyorient.OrientDB( "localhost", 2424 )
 pprint(	client )
-session_id = client.connect( "root", "D1sOri3nted" )
+session_id = client.connect( "root", "********" )
 pprint(	session_id )
 print "bai"
 ```
@@ -90,3 +90,43 @@ the first reply links to this discussion in GitHub from last May:
 https://github.com/mogui/pyorient/issues/270
 
 the assertion is that the client will work with docker image server `orientdb:2.2.35`
+
+okay!  This worked
+
+```
+docker run -d --name orientdb2_2_35 -p 2525:2424 -p 2580:2480 -e ORIENTDB_ROOT_PASSWORD=root orientdb:2.2.35
+```
+
+because the first (3.0.x) container is still running on the system, it was necessary for now to remap the ports, so we need here to use 2525 as the connection port. 
+
+```python
+#!/usr/bin/env python
+
+import pyorient
+from pprint import pprint, pformat
+
+
+print "hai"
+
+client = pyorient.OrientDB( "localhost", 2525 )
+
+pprint( client )
+
+session_id = client.connect( "root", "root" )
+
+pprint( session_id )
+
+print "bai"
+```
+
+gives us output
+
+```
+ ./test3.py
+hai
+<pyorient.orient.OrientDB object at 0x7fcc2f2f9350>
+8
+bai
+```
+
+
