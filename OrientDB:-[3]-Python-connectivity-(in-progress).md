@@ -80,3 +80,13 @@ python setup.py install --user
 ```
 
 test script failed again, same error.
+
+***
+
+The OrientDB web site directs forum Q/A traffic to stackoverflow tag = [orientdb] so I posted the question
+[there](https://stackoverflow.com/questions/51386076/pyorient-client-reports-protocol-version-error-when-trying-to-connect-to-server)
+
+the first reply links to this discussion in GitHub from last May:
+https://github.com/mogui/pyorient/issues/270
+
+the assertion is that the client will work with docker image server `orientdb:2.2.35`
