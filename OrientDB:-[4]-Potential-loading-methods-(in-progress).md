@@ -19,6 +19,8 @@ When I completely removed the edge creation commands from the python script, it 
 
 I think I can obtain the vertex RIDs directly from the create vertex command returns, and since I handle all the vertices and edges for each gene in one step, this should help a lot.
 
+Reworked the sql loader to capture RIDs from the CREATE VERTEX command and use those in the CREATE EDGE commands.  Runs about an order of magnitude faster, ~500,000 genes (~80 genomes) in ~35-40 minutes.
+
 ### 2. db_load()
 
 ### 3  Clusters
