@@ -6,7 +6,8 @@
     10,000 genes took 10 minutes to load (with genomes, functions, edges), only two genomes (not even that)
 
     clearly this won't work. 
-    
+
+    [python script here](https://github.com/kbaseIncubator/RelationEngineEval/blob/master/OrientDB/LearningCurve/sql_loader.py)
 ***
 
 Okay I think I see one of the problems with that method already. In creating edges from function to gene and from genes to genome I was following the intro. example which uses subselects to get the record ids (RIDs) for the endpoints, ie
