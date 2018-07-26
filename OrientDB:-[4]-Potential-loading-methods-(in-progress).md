@@ -1,5 +1,12 @@
 
 1. SQL 
+
+    using a subset of genome/gene/function data provided by Dan
+
+    10,000 genes took 10 minutes to load (with genomes, functions, edges), only two genomes (not even that)
+
+    clearly this won't work. 
+    
 2. db_load()
 3. This seems like a hack but might be useful:
 
