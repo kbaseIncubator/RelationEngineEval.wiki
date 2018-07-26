@@ -21,6 +21,12 @@ I think I can obtain the vertex RIDs directly from the create vertex command ret
 
 Reworked the sql loader to capture RIDs from the CREATE VERTEX command and use those in the CREATE EDGE commands.  Runs about an order of magnitude faster, ~500,000 genes (~80 genomes) in ~35-40 minutes.
 
+[here's the modified script](https://github.com/kbaseIncubator/RelationEngineEval/blob/master/OrientDB/LearningCurve/sql_loader.py)
+
+***
+
+Moving onto batching comands..
+
 ### 2. db_load()
 
 ### 3  Clusters
