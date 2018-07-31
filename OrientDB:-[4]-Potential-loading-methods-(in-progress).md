@@ -27,6 +27,18 @@ Reworked the sql loader to capture RIDs from the CREATE VERTEX command and use t
 
 Moving onto batching comands..
 
+[Batch commands](https://orientdb.com/docs/2.1.x/SQL-batch.html) posed a small challenge in that RIDs are captured via the _let_ command, ie
+
+    let genome_rid = CREATE VERTEX genome SET name = ...
+    let gene_rid = CREATE VERTEX gene SET name = ...
+    CREATE EDGE resides_in FROM $gene_rid TO $genome_rid
+
+In particular, the lifetime/scope of the variables genome_rid and gene_rid is limited to the batch script.   This means we need to be careful where the end-of-script break occurs in a stream, but more importantly the same genome record will be used for several thousand genes.   There are ~200 million genes and 37,000 genomes.  Furthermore there are ~86,000 functions, assigned to the genes.   It was decided to preload genomes and functions via direct sql so that the python script could capture the RIDs in dictionaries so that the appropriate values could be passed in the batch scripts.
+
+Here's the [batch_loader.py](https://github.com/kbaseIncubator/RelationEngineEval/blob/master/OrientDB/LearningCurve/batch_loader.py) script
+
+The script runs faster than the previous SQL non-batch script - it takes about 2 and a half minutes to load the genome and function tables, and ~12 minutes to load 1 million genes and the associated edges.   Unfortunately the loader exited after approximately 5.5 million genes.   Investigating now this now ...
+
 ### 2. db_load()
 
 ### 3  Clusters
