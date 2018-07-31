@@ -73,7 +73,7 @@ this is super-fast:
     20 item(s) found. Query executed in 0.011 sec(s).
 
 
-And nearly as fast for one of Roy’s queries:  
+And nearly as fast for a potentially biologically relevant query:  
 _What other genomes have genes that have the same function as NR45_RS00065?_
 
     orientdb {db=test_load}> select expand( in().out().out() ) from #85:0
