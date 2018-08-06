@@ -39,6 +39,25 @@ Here's the [batch_loader.py](https://github.com/kbaseIncubator/RelationEngineEva
 
 The script runs faster than the previous SQL non-batch script - it takes about 2 and a half minutes to load the genome and function tables, and ~12 minutes to load 1 million genes and the associated edges.   Unfortunately the loader exited after approximately 5.5 million genes.   Investigating now this now ...
 
+***
+
+Looks like the docker image was using local container storage for the database.
+
+got the orientdb 2.2 docker image to mount an external drive for the databases
+
+    #!/bin/csh
+
+    set ext=/newmount/orientdb_2_2
+    set cont=/orientdb
+
+    docker run -d --name orientdb2_2_35 -p 2525:2424 -p 2580:2480 \
+           -v $ext/databases:$cont/databases \
+           -v $ext/backup:$cont/backup \
+           -e ORIENTDB_ROOT_PASSWORD=root \
+           orientdb:2.2.35
+
+Now the batch loader is running, and seems to be running about half as fast.
+
 ### 2. db_load()
 
 ### 3  Clusters
