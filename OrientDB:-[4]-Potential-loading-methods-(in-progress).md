@@ -58,6 +58,10 @@ got the orientdb 2.2 docker image to mount an external drive for the databases
 
 Now the batch loader is running, and seems to be running about half as fast, roughly 20 minutes for the first million genes.
 
+... and again, program exited with no error message at 5,429,244 genes.   Ran for about two hours.
+
+Maybe there's a syntax error (bad character in one of the gene names) or maybe some other resource is being exceeded. 
+
 ### 2. db_load()
 
 ### 3  Clusters
