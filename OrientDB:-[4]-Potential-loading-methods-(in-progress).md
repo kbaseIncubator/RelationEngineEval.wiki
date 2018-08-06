@@ -62,6 +62,10 @@ Now the batch loader is running, and seems to be running about half as fast, rou
 
 Maybe there's a syntax error (bad character in one of the gene names) or maybe some other resource is being exceeded. 
 
+Found the problem - batch script was using the truncated file which contained only that number of genes.  Fixed and re-running...
+
+(5.5 million genes took up 2.7 Gb in the disk)
+
 ### 2. db_load()
 
 ### 3  Clusters
