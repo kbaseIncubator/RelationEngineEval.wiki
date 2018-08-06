@@ -66,6 +66,8 @@ Found the problem - batch script was using the truncated file which contained on
 
 (5.5 million genes took up 2.7 Gb in the disk)
 
+Fixed - after ~ 3hours the count is up to ~10 million genes
+
 ### 2. db_load()
 
 ### 3  Clusters
