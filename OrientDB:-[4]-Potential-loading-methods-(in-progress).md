@@ -41,7 +41,7 @@ The script runs faster than the previous SQL non-batch script - it takes about 2
 
 ***
 
-Looks like the docker image was using local container storage for the database.
+Looks like the docker image was using local container storage for the database, so I surmise I was running into the 10Gb container limit.
 
 got the orientdb 2.2 docker image to mount an external drive for the databases
 
@@ -56,7 +56,7 @@ got the orientdb 2.2 docker image to mount an external drive for the databases
            -e ORIENTDB_ROOT_PASSWORD=root \
            orientdb:2.2.35
 
-Now the batch loader is running, and seems to be running about half as fast.
+Now the batch loader is running, and seems to be running about half as fast, roughly 20 minutes for the first million genes.
 
 ### 2. db_load()
 
