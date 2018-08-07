@@ -68,7 +68,7 @@ Found the problem - batch script was using the truncated file which contained on
 
 Fixed - after ~ 3hours the count is up to ~10 million genes
 
-Update  after ~22 hours, the count is ~67 million genes, about 1/3 of the ~200 million total.   The database size on the disk is 34 Gb.  Assuming linear scaling, these three columns: gene, genome, function and their connections will take up ~100 Gb.
+_Update_  after ~22 hours, the count is ~67 million genes, about 1/3 of the ~200 million total.   The database size on the disk is 34 Gb.  Assuming linear scaling, these three columns: gene, genome, function and their connections will take up ~100 Gb.
 
 ### 2. db_load()
 
