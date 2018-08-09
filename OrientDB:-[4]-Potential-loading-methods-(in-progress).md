@@ -70,6 +70,24 @@ Fixed - after ~ 3hours the count is up to ~10 million genes
 
 _Update_  after ~22 hours, the count is ~67 million genes, about 1/3 of the ~200 million total.   The database size on the disk is 34 Gb.  Assuming linear scaling, these three columns: gene, genome, function and their connections will take up ~100 Gb.
 
+_Update_  load completed successfully.  I was wrong about the total input count - its ~139 million, not ~200 million.
+
+    wc -l genome_gene_function.tsv
+    138736321 genome_gene_function.tsv
+
+compare
+
+    orientdb {db=test_load}> select count(*) from gene
+
+    +----+---------+
+    |#   |count    |
+    +----+---------+
+    |0   |138736310|
+    +----+---------+
+
+database file size is 65 Gb
+
+
 ### 2. db_load()
 
 ### 3  Clusters
