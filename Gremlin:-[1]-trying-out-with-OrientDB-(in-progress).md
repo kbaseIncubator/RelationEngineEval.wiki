@@ -84,3 +84,15 @@ now
     ==>e[#137:0][#105:0-rel->#73:0]
     ==>e[#138:0][#106:0-rel->#76:0]
 
+retrieving a specific class
+
+    gremlin> g.V('@class','gadget')
+    ==>v(gadget)[#105:0]
+    ==>v(gadget)[#106:0]
+
+    gremlin> g.V('@class','thing') 
+    ==>v(thing)[#73:0]
+    ==>v(thing)[#74:0]
+    ==>v(thing)[#75:0]
+    ==>v(thing)[#76:0]
+    ==>v(thing)[#77:0]
