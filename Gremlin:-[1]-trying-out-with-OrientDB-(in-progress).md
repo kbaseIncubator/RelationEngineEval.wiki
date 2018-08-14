@@ -1,6 +1,10 @@
+[This appears to be a reasonably good language reference](http://gremlindocs.spmallette.documentup.com/)
+
+***
+
 Connecting to OrientDB 
 
-    docker run -it --net=host orientdb:2.2.35 /bin/sh/orientdb 
+    docker run -it --net=host orientdb:2.2.35 /bin/sh 
     # gremlin.sh
     /orientdb # gremlin.sh
     Aug 13, 2018 5:59:31 PM java.util.prefs.FileSystemPreferences$1 run
@@ -52,4 +56,31 @@ Via gremlin:
     ==>d
     ==>e
 
-[This appears to be a reasonably good language reference](http://gremlindocs.spmallette.documentup.com/)
+***
+
+Added two more objects of a new class and some edges
+
+    orientdb {db=learning}> select from gadget
+
+    +----+------+------+------+------+--------+
+    |#   |@RID  |@CLASS|name  |cat   |out_rel |
+    +----+------+------+------+------+--------+
+    |0   |#105:0|gadget|george|mouser|[#137:0]|
+    |1   |#106:0|gadget|harry |purrer|[#138:0]|
+    +----+------+------+------+------+--------+
+
+now
+
+    gremlin> g.V()
+    ==>v(thing)[#73:0]
+    ==>v(thing)[#74:0]
+    ==>v(thing)[#75:0]
+    ==>v(thing)[#76:0]
+    ==>v(thing)[#77:0]
+    ==>v(gadget)[#105:0]
+    ==>v(gadget)[#106:0]
+
+    gremlin> g.E()
+    ==>e[#137:0][#105:0-rel->#73:0]
+    ==>e[#138:0][#106:0-rel->#76:0]
+
