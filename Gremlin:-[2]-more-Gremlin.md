@@ -23,4 +23,24 @@ The Gremlin console has a hard-coded tutorial test db.    The tutorial above use
     gremlin> g = graph.traversal()
     ==>graphtraversalsource[tinkergraph[vertices:3619 edges:50148], standard]
 
+Running gremlin scripts:
+
+Use -v to mount an external drive
+
+    docker run -it --net=host -v ~/OrientDB/GremlinTests:/orientdb/userarea orientdb:2.2.35 /bin/sh
+
+    orientdb # cd /orientdb/userarea/
+    orientdb # ls  <- should see scripts here
+    orientdb # gremlin.sh
+    Aug 22, 2018 3:25:56 PM java.util.prefs.FileSystemPreferences$1 run
+    INFO: Created user preferences directory.
+
+             \,,,/
+             (o o)
+    -----oOOo-(_)-oOOo-----
+    gremlin> load test.grem
+
+
+
+
 
