@@ -95,3 +95,6 @@ Last step is the subtraction of the 2nd (complement) set from the first.  Ran in
     Putative ion-channel protein
     tat-targeted selenate reductase subunit YnfE
     traT complement resistance domain protein
+
+Python helper scripts p1.py, filt.py and substr.py found here:
+https://github.com/kbaseIncubator/RelationEngineEval/tree/master/non-DB_query_implementations
