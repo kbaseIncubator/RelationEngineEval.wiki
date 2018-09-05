@@ -46,7 +46,7 @@ checking
 
 (actually its not even necessary to pre-create the genomes, genes and gene_functions, since arangoimp gives you that option)
 
-create gene function csv for loading
+create gene function csv for loading, just a short key of form gfNNN  and the gene function (description) as "name".
 
     awk -F'\t' '{print $3}' genome_gene_function.tsv | sort | uniq | awk '{print "\"gf"NR"\",\""$0"\""}' >gene_functions.csv
 
@@ -107,10 +107,28 @@ Load it:
 
 From the time log, not even a second passed.
 
-Do the same for genes now
+Do the same for genes now, just use the gene id as key and also make a name field with the same id.
 
     awk -F\t {print $2} | sort | uniq | awk BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""} genome_gene_function.tsv > genes.csv
 
     docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/genes.csv --collection genes --create-collection true --type csv
 
-This took ~14 minutes
+This took ~14 minutes, 138,371,735 vertices
+
+Lastly the genomes:
+
+    awk -F\t {print $1} genome_gene_function.tsv | sort | uniq | awk BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""} > genomes.csv
+
+    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/genomes.csv --collectipn genomes --create-collection true --type csv
+
+   Less than a second.
+
+***
+
+Now the edges.  First genome -> gene - only "_from" and "_to" keys.  Note that these have to be the full id, which means the <collection>/<key> form:
+
+    awk -F"\t" 'BEGIN{print "\"_from\",\"_to\""}{print "\"genomes/"$1"\",\"genes/"$2"\""}' genome_gene_function.tsv >edge_genome_gene.csv 
+
+    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/edge_genome_gene.csv -- collection edges_genome_gene --create-collection true --type csv --create-collection-type edge
+
+~20 min for 138,736,321 edges
