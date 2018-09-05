@@ -111,7 +111,7 @@ Do the same for genes now, just use the gene id as key and also make a name fiel
 
     awk -F\t {print $2} | sort | uniq | awk BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""} genome_gene_function.tsv > genes.csv
 
-    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/genes.csv --collection genes --create-collection true --type csv
+    docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/genes.csv --collection genes --create-collection true --type csv
 
 This took ~14 minutes, 138,371,735 vertices
 
@@ -119,7 +119,7 @@ Lastly the genomes:
 
     awk -F\t {print $1} genome_gene_function.tsv | sort | uniq | awk BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""} > genomes.csv
 
-    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/genomes.csv --collectipn genomes --create-collection true --type csv
+    docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/genomes.csv --collectipn genomes --create-collection true --type csv
 
    Less than a second.
 
@@ -129,6 +129,6 @@ Now the edges.  First genome -> gene - only "_from" and "_to" keys.  Note that t
 
     awk -F"\t" 'BEGIN{print "\"_from\",\"_to\""}{print "\"genomes/"$1"\",\"genes/"$2"\""}' genome_gene_function.tsv >edge_genome_gene.csv 
 
-    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/edge_genome_gene.csv -- collection edges_genome_gene --create-collection true --type csv --create-collection-type edge
+    docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/edge_genome_gene.csv -- collection edges_genome_gene --create-collection true --type csv --create-collection-type edge
 
 ~20 min for 138,736,321 edges
