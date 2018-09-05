@@ -22,7 +22,6 @@ running the script
 
 checking
 
-# checking it:
 
     docker run -it --net=host -v ~/ArangoDB:/home/mccorkle arangodb arangosh
 
@@ -55,5 +54,55 @@ create gene function csv for loading
 
 Load it:
 
-    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/gene_functions.csv --collection gene_functions --create-collection true --type csv
+    docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/gene_functions.csv --collection gene_functions --create-collection true --type csv
 
+    source filename:        /home/mccorkle/gene_functions.csv
+    file type:              csv
+    quote:                  "
+    separator:              
+    threads:                2
+    connect timeout:        5
+    request timeout:        1200
+    ----------------------------------------
+    Starting CSV import...
+    2018-09-04T12:30:28Z [1] INFO processed 131072 bytes (3%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 262144 bytes (6%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 393216 bytes (9%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 524288 bytes (12%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 655360 bytes (15%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 786432 bytes (18%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 884736 bytes (21%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1015808 bytes (24%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1146880 bytes (27%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1277952 bytes (30%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1409024 bytes (33%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1540096 bytes (36%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1671168 bytes (39%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1769472 bytes (42%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 1900544 bytes (45%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2031616 bytes (48%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2162688 bytes (51%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2293760 bytes (54%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2424832 bytes (57%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2555904 bytes (60%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2654208 bytes (63%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2785280 bytes (66%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 2916352 bytes (69%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3047424 bytes (72%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3178496 bytes (75%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3309568 bytes (78%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3407872 bytes (81%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3538944 bytes (84%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3670016 bytes (87%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3801088 bytes (90%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 3932160 bytes (93%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 4063232 bytes (96%) of input file
+    2018-09-04T12:30:28Z [1] INFO processed 4194304 bytes (99%) of input file
+
+    created:          86305
+    warnings/errors:  0
+    updated/replaced: 0
+    ignored:          0
+    lines read:       86307
+
+From the time log, not even a second passed.
