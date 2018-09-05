@@ -23,7 +23,7 @@ running the script
 checking
 
 
-    docker run -it --net=host -v ~/ArangoDB:/home/mccorkle arangodb arangosh
+    docker run -it --net=host -v ~/ArangoDB:/home/user arangodb arangosh
 
     127.0.0.1:8529@_system> db._useDatabase("test_load")
     true
@@ -56,7 +56,7 @@ Load it:
 
     docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/gene_functions.csv --collection gene_functions --create-collection true --type csv
 
-    source filename:        /home/mccorkle/gene_functions.csv
+    source filename:        /home/user/gene_functions.csv
     file type:              csv
     quote:                  "
     separator:              
