@@ -135,9 +135,9 @@ Now the edges.  First genome -> gene - only "_from" and "_to" keys.  Note that t
 
 To remap the long function names to the gfNNN keys, we use the python script [make_edge_gene_function.py](https://github.com/kbaseIncubator/RelationEngineEval/blob/master/ArangoDB/LearningCurve/make_edge_gene_function.py)
 
-    ./make_edge_gene_function.py > /newmount/mccorkle/edge_gene_function.csv
+    ./make_edge_gene_function.py > /newmount/user/edge_gene_function.csv
 
-    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/edge_gene_function.csv  --collection edges_gene_function --create-collection true --type csv --create-collection-type edge
+    docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/edge_gene_function.csv  --collection edges_gene_function --create-collection true --type csv --create-collection-type edge
 
 And the load took again about ~20 minutes.
 
