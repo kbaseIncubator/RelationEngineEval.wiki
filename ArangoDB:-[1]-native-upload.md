@@ -106,3 +106,11 @@ Load it:
     lines read:       86307
 
 From the time log, not even a second passed.
+
+Do the same for genes now
+
+    awk -F\t {print $2} | sort | uniq | awk BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""} genome_gene_function.tsv > genes.csv
+
+    docker run -it --net=host -v /newmountgraph1/mccorkle:/home/mccorkle arangodb arangoimp --server.database "test_load" --file /home/mccorkle/genes.csv --collection genes --create-collection true --type csv
+
+This took ~14 minutes
