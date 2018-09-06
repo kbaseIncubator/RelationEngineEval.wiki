@@ -129,7 +129,11 @@ Lastly the genomes:
 
 Now the edges.  First genome -> gene - only "_from" and "_to" keys.  Note that these have to be the full id, which means the <collection>/<key> form:
 
-    awk -F"\t" 'BEGIN{print "\"_from\",\"_to\""}{print "\"genomes/"$1"\",\"genes/"$2"\""}' genome_gene_function.tsv >edge_genome_gene.csv 
+_(decided to remove the genome duplication at the main file)_
+
+    sort --parallel=16 new_genome_gene_function.tsv | uniq >sorted_new_genome_gene_function.tsv
+
+    awk -F"\t" 'BEGIN{print "\"_from\",\"_to\""}{print "\"genomes/"$1"\",\"genes/"$2"\""}' sorted_new_genome_gene_function.tsv > edge_genome_gene.csv
 
     docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/edge_genome_gene.csv -- collection edges_genome_gene --create-collection true --type csv --create-collection-type edge
 
