@@ -141,3 +141,7 @@ To remap the long function names to the gfNNN keys, we use the python script [ma
 
 And the load took again about ~20 minutes.
 
+***
+
+In doing query tests, discovered that some gene ids are duplicated (some genomes share same gene ids).   This screws up everything, so I'm regenerating this entire database, with gene ids composed of genome_id:gene_id to ensure uniqueness.  All regenerated data files are prefixed "new_".
+
