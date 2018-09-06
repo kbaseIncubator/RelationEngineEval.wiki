@@ -109,7 +109,7 @@ From the time log, not even a second passed.
 
 Do the same for genes now, just use the gene id as key and also make a name field with the same id.
 
-    (discovered that entire genomes are duplicated in the SOLR download - need to dedup those)
+_(discovered that entire genomes are duplicated in the SOLR download - need to dedup those)_
 
     awk -F'\t' '{print $2}' new_genome_gene_function.tsv | sort | uniq | awk 'BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""}' > genes.csv
 
