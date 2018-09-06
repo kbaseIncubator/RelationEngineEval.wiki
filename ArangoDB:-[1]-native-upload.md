@@ -109,7 +109,9 @@ From the time log, not even a second passed.
 
 Do the same for genes now, just use the gene id as key and also make a name field with the same id.
 
-awk -F'\t' 'BEGIN{print "\"_key\",\"name\""}{print "\""$2"\",\""$2"\""}' new_genome_gene_function.tsv >genes.csv
+    (discovered that entire genomes are duplicated in the SOLR download - need to dedup those)
+
+    awk -F'\t' '{print $2}' new_genome_gene_function.tsv | sort | uniq | awk 'BEGIN{print "\"_key\",\"name\""}{print "\""$1"\",\""$1"\""}' > genes.csv
 
     docker run -it --net=host -v /newmountgraph1/user:/home/user arangodb arangoimp --server.database "test_load" --file /home/user/genes.csv --collection genes --create-collection true --type csv
 
