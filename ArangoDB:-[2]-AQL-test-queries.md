@@ -85,7 +85,7 @@ Okay, worked out another way to do this that doesn't use COLLECT but does use RE
                          LET glist = (FOR a IN  OUTBOUND g edges_genome_gene \
                                       LET flist = (FOR f in OUTBOUND a edges_gene_function \
       	      	  	                           RETURN  f.name ) \
-      	      	      	      	      RETURN	DISTINCT flist  \
+      	      	      	      	      RETURN DISTINCT flist  \
                                      ) \
                          RETURN { 'genome': g._key, \
                                       'functions':  LENGTH( glist )  }"
