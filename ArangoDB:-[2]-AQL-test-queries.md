@@ -76,3 +76,17 @@ The results check with "unix"
     1439
 
 which takes **30 seconds** to run.  ArangoDB is definitely superior in speed here, for this relatively large data set.
+
+
+Okay, worked out another way to do this that doesn't use COLLECT but does use RETURN DISTINCT in subqueries, with results captured in variables:
+
+    x = db._query( "FOR g IN genomes \
+                         FILTER g._key in ['GCF_000964405.1', 'GCF_000164395.1'] \
+                         LET glist = (FOR a IN  OUTBOUND g edges_genome_gene \
+                                      LET flist = (FOR f in OUTBOUND a edges_gene_function \
+      	      	  	                           RETURN  f.name ) \
+      	      	      	      	      RETURN	DISTINCT flist  \
+                                     ) \
+                         RETURN { 'genome': g._key, \
+                                      'functions':  LENGTH( glist )  }"
+
