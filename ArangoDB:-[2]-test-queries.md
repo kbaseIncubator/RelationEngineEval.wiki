@@ -1,6 +1,8 @@
 Building towards a query comparing shared and different gene functions between two sets of genomes (perhaps obtained from taxonomy cuts or something)
 
-First, trying to get counts of unique functions for genomes (lots of repeated functions, like "hypothetical protein"s etc).   I had to go through some contortions to get this to work - probably need to learn more to do it "correctly" in AQL.
+First step: trying to get counts of unique functions for genomes (lots of repeated functions, like "hypothetical protein"s etc).   I had to go through some contortions to get this to work - probably need to learn more to do it "correctly" in AQL.  AQL has a "RETURN DISTINCT" command but this requires a "DISTINCT" to be applied to the results of the innermost FOR loop in the query.  I could not find a way to do that. 
+
+When collecting from nested loops, the default result is to include _each_ object from each loop.  I needed to remove everything except the function name, and that was accomplished by using a LET var = ... and then specifically using the variable name in the COLLECT KEEP clause.  That still returns EVERY occurrence found, including multiples, so my kludge was to apply the built-in function UNION_DISTINCT().   This isn't a big worry because many of the set operations which will be used to look at and count shared functions within and between genome sets automatically apply a "distinct" operation.
 
 In this example (using arangosh to run the AQL) the first query counts every occurrence - essentially a gene count.  
 
