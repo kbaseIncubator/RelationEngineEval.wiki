@@ -132,11 +132,11 @@ Query:  given two sets of genomes from different taxonomic branches, report the 
                      LET g1common_nog2atall = MINUS( g1common, FLATTEN( g2 ) ) \
                      LET g2common_notg1common = MINUS( g2common, g1common ) \
                      LET g2common_nog1atall = MINUS( g2common, FLATTEN( g1 ) ) \
-                     RETURN { 'g1': LENGTH( FLATTEN( g1 ) ), \
+                     RETURN { 'g1': LENGTH( UNIQUE( FLATTEN( g1 ) ) ), \
                               'g1 common': LENGTH( g1common ), \
                               'g1 common but not g2 common': LENGTH( g1common_notg2common ), \
                               'g1 common with no g2 at all': LENGTH( g1common_nog2atall ), \
-                              'g2': LENGTH( FLATTEN( g2 ) ), \
+                              'g2': LENGTH( UNIQUE( FLATTEN( g2 ) ) ), \
                               'g2 common': LENGTH( g2common ), \
                               'g2 common but not g1 common': LENGTH( g2common_notg1common ), \
                               'g2 common with no g1 at all': LENGTH( g2common_nog1atall ) \
@@ -153,11 +153,11 @@ This took 6 six seconds:
 
     [ 
       { 
-        "g1" : 9942, 
+        "g1" : 1942, 
         "g1 common" : 942, 
         "g1 common but not g2 common" : 734, 
         "g1 common with no g2 at all" : 118, 
-        "g2" : 96134, 
+        "g2" : 7302, 
         "g2 common" : 326, 
         "g2 common but not g1 common" : 118, 
         "g2 common with no g1 at all" : 75 
